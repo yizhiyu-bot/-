@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Star, Gift, CheckCircle2 } from 'lucide-react';
 import { useGame } from '../store/gameStore';
-import { speakChineseText } from '../audio/player';
+import { playVoiceLine } from '../audio/player';
 import { sfx } from '../audio/sfx';
 
 interface RewardShopProps {
@@ -15,14 +15,14 @@ export const RewardShop: React.FC<RewardShopProps> = ({ onBack }) => {
   const handleRedeem = (id: string, title: string, cost: number) => {
     if (state.stars < cost) {
       sfx.gentleHint();
-      speakChineseText(`还需要再攒 ${cost - state.stars} 颗小星星就能兑换啦！`);
+      playVoiceLine('hint_not_enough_stars');
       return;
     }
     dispatch({ type: 'REDEEM_REWARD', rewardId: id });
     sfx.victory();
     const msg = `兑换成功！「${title}」已经记到爸爸妈妈的兑现本里啦！`;
     setNotice(msg);
-    speakChineseText(msg);
+    playVoiceLine('cheer_redeem', msg);
     setTimeout(() => setNotice(null), 4000);
   };
 

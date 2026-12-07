@@ -5,7 +5,7 @@ import { PETS } from '../data/pets';
 import { useGame } from '../store/gameStore';
 import { getNodeProgress, getNodeStatus } from '../engine/mastery';
 import { SpeakButton } from '../components/SpeakButton';
-import { speakChineseText } from '../audio/player';
+import { playVoiceLine } from '../audio/player';
 import { sfx } from '../audio/sfx';
 
 interface SkillMapProps {
@@ -36,9 +36,7 @@ export const SkillMap: React.FC<SkillMapProps> = ({ onBack, onStartNode }) => {
         <SpeakButton
           size="sm"
           label="听说明"
-          onSpeak={() =>
-            speakChineseText('点亮上面的关卡，就能解锁更多好玩的岛屿和可爱精灵哦！已经点亮的关卡也可以随时复习。')
-          }
+          onSpeak={() => playVoiceLine('skillmap_intro')}
         />
       </div>
 

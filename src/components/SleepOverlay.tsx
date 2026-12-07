@@ -3,7 +3,7 @@ import { Moon, Lock } from 'lucide-react';
 import { useGame } from '../store/gameStore';
 import { PETS, getPetStage } from '../data/pets';
 import { PetSvg } from './PetSvg';
-import { speakChineseText } from '../audio/player';
+import { playVoiceLine } from '../audio/player';
 
 export const SleepOverlay: React.FC = () => {
   const { state, dispatch, isEyeCareSleep } = useGame();
@@ -16,11 +16,9 @@ export const SleepOverlay: React.FC = () => {
 
   useEffect(() => {
     if (isEyeCareSleep) {
-      speakChineseText(
-        `${pet.name}玩累了，盖上小被子要睡觉啦！你也去看看远方，保护好眼睛，休息一会儿再叫醒它吧。`
-      );
+      playVoiceLine('sleep_eyecare');
     }
-  }, [isEyeCareSleep, pet.name]);
+  }, [isEyeCareSleep]);
 
   if (!isEyeCareSleep) return null;
 

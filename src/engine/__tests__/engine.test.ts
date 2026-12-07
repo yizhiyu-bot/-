@@ -18,6 +18,7 @@ import {
 } from '../mastery';
 import { evaluatePlacement } from '../placement';
 import { generateRoundQuestions, SYLLABLES } from '../questionGen';
+import voiceLines from '../../data/voiceLines.json';
 import { SKILL_TREE } from '../../data/skillTree';
 
 describe('toneMark 标调与拼写规则引擎', () => {
@@ -113,6 +114,18 @@ describe('questionGen 题库与离线音频完整性', () => {
       const mp3Path = path.join(audioDir, `${s.id}.mp3`);
       if (!fs.existsSync(mp3Path) || fs.statSync(mp3Path).size < 200) {
         missing.push(s.id);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('voiceLines.json 中每条精灵与口诀配音都有对应的离线 MP3', () => {
+    const linesDir = path.resolve(__dirname, '../../../public/audio/lines');
+    const missing: string[] = [];
+    for (const line of voiceLines) {
+      const mp3Path = path.join(linesDir, `${line.id}.mp3`);
+      if (!fs.existsSync(mp3Path) || fs.statSync(mp3Path).size < 200) {
+        missing.push(line.id);
       }
     }
     expect(missing).toEqual([]);

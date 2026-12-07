@@ -5,7 +5,7 @@ import { PETS, getPetStage } from '../data/pets';
 import { useGame } from '../store/gameStore';
 import { computeOptionCount } from '../engine/mastery';
 import { generateRoundQuestions, type GameQuestion } from '../engine/questionGen';
-import { playPinyinAudio, speakChineseText } from '../audio/player';
+import { playPinyinAudio, playVoiceLine } from '../audio/player';
 import { sfx } from '../audio/sfx';
 import { PetSvg } from '../components/PetSvg';
 import { SpeakButton } from '../components/SpeakButton';
@@ -77,7 +77,7 @@ export const Battle: React.FC<BattleProps> = ({ nodeId, onExit, onOpenPets }) =>
         earnedXp,
       });
       sfx.victory();
-      speakChineseText(`太棒啦！闯关成功，获得了 ${earnedStars} 颗小星星！`);
+      playVoiceLine('cheer_victory');
       setFinished(true);
     }
   };
@@ -107,7 +107,25 @@ export const Battle: React.FC<BattleProps> = ({ nodeId, onExit, onOpenPets }) =>
       setStreak(0);
       setWrongStreak((w) => w + 1);
       const hintText = extra || currentQ.mnemonic;
-      speakChineseText(hintText);
+      // 优先使用预录制高清口诀配音，彻底告别浏览器机械朗读
+      if (hintText.includes('有老大 a')) {
+        playVoiceLine('tone_hint_a', hintText);
+      } else if (hintText.includes('没有 a 就找 o')) {
+        playVoiceLine('tone_hint_o', hintText);
+      } else if (hintText.includes('没有 a 和 o')) {
+        playVoiceLine('tone_hint_e', hintText);
+      } else if (hintText.includes('并列标在后') && currentQ.type === 'tone_coaster') {
+        playVoiceLine('tone_hint_iu', hintText);
+      } else if (hintText.includes('只有一个单韵母')) {
+        playVoiceLine('tone_hint_single', hintText);
+      } else if (currentQ.type === 'build_spell') {
+        playVoiceLine(
+          currentQ.hasJqxDotDrop ? 'hint_jqx_spell' : 'hint_retry_spell',
+          hintText
+        );
+      } else {
+        playVoiceLine(`mn_${nodeId}`, hintText);
+      }
       setFeedback({
         correct: false,
         hint: hintText,

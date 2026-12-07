@@ -3,7 +3,7 @@ import { Sparkles, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useGame } from '../store/gameStore';
 import { PLACEMENT_QUESTIONS, evaluatePlacement } from '../engine/placement';
 import { SYLLABLE_BY_ID } from '../engine/questionGen';
-import { playPinyinAudio, speakChineseText } from '../audio/player';
+import { playPinyinAudio, playVoiceLine } from '../audio/player';
 import { sfx, unlockAudioContext } from '../audio/sfx';
 import { PetSvg } from '../components/PetSvg';
 import { SpeakButton } from '../components/SpeakButton';
@@ -51,7 +51,7 @@ export const Onboarding: React.FC = () => {
   const handleStartQuiz = () => {
     unlockAudioContext();
     sfx.victory();
-    speakChineseText('欢迎来到拼音精灵岛！听听声音选出卡片，小火龙正在等你认主哦！');
+    playVoiceLine('intro_start_quiz');
     setStep('quiz');
   };
 
@@ -68,7 +68,7 @@ export const Onboarding: React.FC = () => {
       sfx.correct();
     } else {
       sfx.gentleHint();
-      speakChineseText(currentQ.hint);
+      playVoiceLine(`pl_hint_${qIndex + 1}`, currentQ.hint);
     }
     const nextAnswers = { ...answers, [currentQ.id]: correct };
     setAnswers(nextAnswers);
@@ -173,11 +173,7 @@ export const Onboarding: React.FC = () => {
 
           <div className="flex justify-center">
             <SpeakButton
-              onSpeak={() =>
-                speakChineseText(
-                  '欢迎来到拼音精灵岛！火芽龙想认识你，我们一起玩八道听音小挑战吧！'
-                )
-              }
+              onSpeak={() => playVoiceLine('intro_welcome')}
               label="听精灵说话"
             />
           </div>

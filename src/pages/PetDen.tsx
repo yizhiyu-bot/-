@@ -3,7 +3,7 @@ import { ArrowLeft, Star, Sparkles, Check, Heart } from 'lucide-react';
 import { PETS, getPetStage } from '../data/pets';
 import { useGame } from '../store/gameStore';
 import { PetSvg } from '../components/PetSvg';
-import { speakChineseText } from '../audio/player';
+import { playVoiceLine } from '../audio/player';
 import { sfx } from '../audio/sfx';
 
 interface PetDenProps {
@@ -19,7 +19,7 @@ export const PetDen: React.FC<PetDenProps> = ({ onBack }) => {
     const gain = 20;
     if (state.stars < cost) {
       sfx.gentleHint();
-      speakChineseText('小星星还不够五颗，再去闯一关收集星星吧！');
+      playVoiceLine('hint_not_enough_stars');
       return;
     }
 
@@ -34,7 +34,7 @@ export const PetDen: React.FC<PetDenProps> = ({ onBack }) => {
       sfx.evolve();
       const msg = `太神奇啦！${pet.name}进化成「${newStageInfo.stage.name}」了！`;
       setEvolvedBanner(msg);
-      speakChineseText(msg);
+      playVoiceLine('cheer_evolve', msg);
       setTimeout(() => setEvolvedBanner(null), 4000);
     } else {
       sfx.correct();

@@ -5,7 +5,7 @@ import { PETS, getPetStage } from '../data/pets';
 import { getSkillNode, type SkillNodeId } from '../data/skillTree';
 import { recommendNextNode } from '../engine/mastery';
 import { PetSvg } from '../components/PetSvg';
-import { speakChineseText } from '../audio/player';
+import { playVoiceLine } from '../audio/player';
 import { sfx } from '../audio/sfx';
 
 interface HomeProps {
@@ -36,9 +36,10 @@ export const Home: React.FC<HomeProps> = ({ onStartNode, onNavigate }) => {
   const handleTapPet = () => {
     sfx.pop();
     setPetMood('happy');
-    const cheer = activePet.cheers[Math.floor(Math.random() * activePet.cheers.length)];
+    const cheerIdx = Math.floor(Math.random() * activePet.cheers.length);
+    const cheer = activePet.cheers[cheerIdx];
     setBubbleText(cheer);
-    speakChineseText(cheer);
+    playVoiceLine(`pet_${activePet.id}_${cheerIdx}`, cheer);
     setTimeout(() => setPetMood('idle'), 1200);
   };
 
